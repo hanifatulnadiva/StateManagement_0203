@@ -55,7 +55,18 @@ class FormPage4 extends StatelessWidget {
                     context.read<FormBloc>().add(EmailChanged(value));
                   },
                   decoration: InputDecoration(labelText: "Email"),
-                )
+                ),
+                ElevatedButton(onPressed: 
+                (){
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(
+                      content: Text("Submit sukses!"), 
+                    ),
+                  );
+                }, child: Text("Submit")),
+                SizedBox(height: 20),
+                Text("Nama: ${state.nama}"),
+                Text("Email: ${state.email}"),
               ],
             );
            }
