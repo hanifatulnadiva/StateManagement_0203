@@ -43,6 +43,16 @@ class _FormPageState extends State<FormPage> {
                 border: OutlineInputBorder(),
               ),
             ),
+            SizedBox(height: 20),
+            ElevatedButton(
+              onPressed: submitData, 
+              child: Text("Submit")
+            ),
+            SizedBox(height: 20),
+            Text(
+              hasil,
+              style: TextStyle(fontSize: 16),
+            ),
           ],
         ),
       )
