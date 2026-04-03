@@ -28,6 +28,39 @@ class FormBloc extends Bloc<FormEvent, FormState>{
 
     on<EmailChanged>((Event, emit){
       emit(FormState(nama: state.nama, email: event.email))
-    })
+    });
+  }
+}
+
+//UI
+class FormPage4 extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: Text("Form Bloc")),
+      body: Padding(padding: 
+        const EdgeInsets.all(16.0),
+        child: BlocBuilder<FormBloc,FormState>(
+          builder: (context, state){
+            return Column(
+              children: [
+                TextField(
+                  onChanged: (value){
+                    context.read<FormBloc>().add(NamaChanged(value));
+                  },
+                  decoration: InputDecoration(labelText: "Nama"),
+                ),
+                TextField(
+                  onChanged: (value){
+                    context.read<FormBloc>().add(EmailChanged(value));
+                  },
+                  decoration: InputDecoration(labelText: "Email"),
+                )
+              ],
+            );
+           }
+        )
+      ),
+    );
   }
 }
