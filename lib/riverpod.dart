@@ -24,3 +24,17 @@ class MyApp extends StatelessWidget {
   }
 }
 
+//UI
+class FormPage extends ConsumerWidget{
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final nama= ref.watch (namaProvider);
+    final email= ref.watch (namaProvider);
+    return Scaffold(
+      appBar: AppBar(
+        title: Text("Form Riverpod"),
+      ),
+      
+    );
+  }
+}
