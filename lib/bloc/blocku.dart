@@ -26,8 +26,8 @@ class FormBloc extends Bloc<FormEvent, FormState>{
       emit(FormState(nama: event.nama, email:state.email));
     });
 
-    on<EmailChanged>((Event, emit){
-      emit(FormState(nama: state.nama, email: event.email))
+    on<EmailChanged>((event, emit){
+      emit(FormState(nama: state.nama, email: event.email));
     });
   }
 }

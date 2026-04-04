@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:statemanagement_0203/bloc/blocku.dart';
-import 'package:statemanagement_0203/provider.dart';
 import 'package:statemanagement_0203/setstate/setstate.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_riverpod/legacy.dart';
 
-final namaProvider=StateProvider<String>((ref)=>"");
-final emailProvider=StateProvider<String>((ref)=>"");
+
+final namaProvider = StateProvider<String>((ref)=>"");
+final emailProvider = StateProvider<String>((ref)=>"");
 
 void main(){
   runApp(
