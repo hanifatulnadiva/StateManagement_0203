@@ -58,6 +58,16 @@ class FormPage extends StatelessWidget {
             decoration: InputDecoration(labelText: "Email"),
             onChanged:form.setEmail,     
           ),
+          SizedBox(height: 20),
+          ElevatedButton(onPressed: 
+          (){
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(content: Text("Submit sukses!")),
+            );
+          }, child: Text("Submit")),
+          SizedBox(height: 20),
+          Text("Nama: ${form.nama}"),
+          Text("Email: ${form.email}"),
         ],
       ),)
     );
