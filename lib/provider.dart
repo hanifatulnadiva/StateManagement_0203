@@ -37,3 +37,29 @@ class FormProvider extends ChangeNotifier{
   }
 }
 
+//ui
+class FormPage extends StatelessWidget {
+  const FormPage({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final form = Provider.of<FormProvider>(context);
+    return Scaffold(
+      appBar: AppBar(title: Text("Form Provider")),
+      body:Padding(padding: 
+      EdgeInsets.all(16),
+      child: Column(
+        children: [
+          TextField(
+            decoration: InputDecoration(labelText: "Nama"),
+            onChanged:form.setNama,     
+          ),
+          TextField(
+            decoration: InputDecoration(labelText: "Email"),
+            onChanged:form.setEmail,     
+          ),
+        ],
+      ),)
+    );
+  }
+}
